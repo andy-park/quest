@@ -328,6 +328,7 @@ body {
   background: #110b22;
   border: 2px solid var(--panel-border);
   color: var(--text-main);
+  font-family: "VT323", monospace;
   cursor: pointer;
   transition: border-color 0.12s ease, background 0.12s ease;
 }
@@ -374,11 +375,13 @@ body {
 .stop-info strong {
   font-family: "Press Start 2P", monospace;
   font-size: 10px;
-  line-height: 1.4;
-  color: var(--text-main);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--accent-gold);
 }
 
 .stop-info span {
+  font-family: "VT323", monospace;
   font-size: 20px;
   line-height: 1.25;
   color: var(--text-muted);
