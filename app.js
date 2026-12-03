@@ -1,36 +1,36 @@
 window.addEventListener("DOMContentLoaded", function () {
   // ===========================================================================
-  // 1. RESUME & PORTFOLIO CONTENT (ANDREW PARK — CHRONOLOGICAL ORDER)
+  // 1. RESUME & PORTFOLIO CONTENT (ANDREW PARK)
   // ===========================================================================
   const PORTFOLIO_DATA = {
-    press: {
-      label: "THE DAILY PRESS",
-      subtitle: "JOURNALISM, EDITORIAL & MEDIA GROWTH",
-      badge: "JOURNALISM & DIGITAL GROWTH // NYC & D.C.",
-      accent: "#ff7eb6",
+    amazon: {
+      label: "AMAZON",
+      subtitle: "TECH & MULTIMODAL AI HQ",
+      badge: "PRODUCT MARKETING MANAGER // NEW YORK, NY",
+      accent: "#ff9900",
       description:
-        "Seven years leading digital media growth, B2B demand generation, and high-volume financial and legal journalism in New York City and Washington, D.C.",
+        "Commercializing generative AI, multimodal technologies, and AI-powered Display, Video, and Connected TV solutions across Amazon Ads.",
       projects: [
         {
-          title: "Campaign US — Digital Strategy & Data Viz",
-          period: "10/2016 - 07/2017 | NYC",
+          title: "Multimodal AI Portfolio GTM Strategy",
+          period: "03/2022 - PRESENT",
           summary:
-            "Managed digital web content, email marketing campaigns, and social strategy, optimizing editorial assets with custom graphics and data visualizations.",
-          tags: ["Web Editor", "Data Visualization", "Email Marketing"]
+            "Lead global go-to-market strategy for Amazon Ads' multimodal AI portfolio, driving customer adoption across enterprise, mid-market, and self-service segments.",
+          tags: ["Generative AI", "Multimodal AI", "Global GTM", "Amazon Ads"]
         },
         {
-          title: "PubKGroup — 800%+ Lead & $27M Pipeline Growth",
-          period: "03/2016 - 08/2016 | D.C.",
+          title: "AI-Powered Display, Video & CTV Commercialization",
+          period: "AMAZON ADS",
           summary:
-            "Built multi-stage marketing and sales operations from the ground up for a digital media startup, generating an 800%+ surge in new leads ($27M pipeline).",
-          tags: ["Growth Ops", "Demand Gen", "$27M Pipeline", "B2B Media"]
+            "Defined positioning, messaging, and commercialization playbooks backed by customer research and competitive intelligence.",
+          tags: ["Connected TV", "Video Ads", "Positioning", "Competitive Intel"]
         },
         {
-          title: "Law360 — Marketing Manager & News Editor",
-          period: "11/2010 - 02/2016 | NYC",
+          title: "Global Flagship Narratives & Sales Enablement",
+          period: "CANNES / UPFRONT / UNBOXED",
           summary:
-            "Surpassed annual lead generation targets using data-driven marketing strategies after editing 15–20 daily legal and financial stories to AP standards.",
-          tags: ["Editorial", "Financial News", "Data Analysis", "Baruch Journalism"]
+            "Partnered across Amazon and AWS to craft executive narratives for Cannes Lions, Upfront, unBoxed, and Accelerate while scaling repeatable PMM launch workflows.",
+          tags: ["Executive Narratives", "AWS Collaboration", "Sales Enablement"]
         }
       ]
     },
@@ -65,34 +65,34 @@ window.addEventListener("DOMContentLoaded", function () {
         }
       ]
     },
-    amazon: {
-      label: "AMAZON",
-      subtitle: "TECH & MULTIMODAL AI HQ",
-      badge: "PRODUCT MARKETING MANAGER // NEW YORK, NY",
-      accent: "#ff9900",
+    newsstand: {
+      label: "THE NEWSSTAND",
+      subtitle: "JOURNALISM, EDITORIAL & MEDIA GROWTH",
+      badge: "JOURNALISM & DIGITAL GROWTH // NYC & D.C.",
+      accent: "#ff7eb6",
       description:
-        "Commercializing generative AI, multimodal technologies, and AI-powered Display, Video, and Connected TV solutions across Amazon Ads.",
+        "Seven years leading digital media growth, B2B demand generation, and high-volume financial and legal journalism in New York City and Washington, D.C.",
       projects: [
         {
-          title: "Multimodal AI Portfolio GTM Strategy",
-          period: "03/2022 - PRESENT",
+          title: "Campaign US — Digital Strategy & Data Viz",
+          period: "10/2016 - 07/2017 | NYC",
           summary:
-            "Lead global go-to-market strategy for Amazon Ads' multimodal AI portfolio, driving customer adoption across enterprise, mid-market, and self-service segments.",
-          tags: ["Generative AI", "Multimodal AI", "Global GTM", "Amazon Ads"]
+            "Managed digital web content, email marketing campaigns, and social strategy, optimizing editorial assets with custom graphics and data visualizations.",
+          tags: ["Web Editor", "Data Visualization", "Email Marketing"]
         },
         {
-          title: "AI-Powered Display, Video & CTV Commercialization",
-          period: "AMAZON ADS",
+          title: "PubKGroup — 800%+ Lead & $27M Pipeline Growth",
+          period: "03/2016 - 08/2016 | D.C.",
           summary:
-            "Defined positioning, messaging, and commercialization playbooks backed by customer research and competitive intelligence.",
-          tags: ["Connected TV", "Video Ads", "Positioning", "Competitive Intel"]
+            "Built multi-stage marketing and sales operations from the ground up for a digital media startup, generating an 800%+ surge in new leads ($27M pipeline).",
+          tags: ["Growth Ops", "Demand Gen", "$27M Pipeline", "B2B Media"]
         },
         {
-          title: "Global Flagship Narratives & Sales Enablement",
-          period: "CANNES / UPFRONT / UNBOXED",
+          title: "Law360 — Marketing Manager & News Editor",
+          period: "11/2010 - 02/2016 | NYC",
           summary:
-            "Partnered across Amazon and AWS to craft executive narratives for Cannes Lions, Upfront, unBoxed, and Accelerate while scaling repeatable PMM launch workflows.",
-          tags: ["Executive Narratives", "AWS Collaboration", "Sales Enablement"]
+            "Surpassed annual lead generation targets using data-driven marketing strategies after editing 15–20 daily legal and financial stories to AP standards.",
+          tags: ["Editorial", "Financial News", "Data Analysis", "Baruch Journalism"]
         }
       ]
     }
@@ -106,6 +106,7 @@ window.addEventListener("DOMContentLoaded", function () {
   const isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0;
   let hoveredKey = null;
   let activePromptKey = null;
+  let hasMovedPlayer = false;
   let tick = 0;
 
   const particles = Array.from({ length: 50 }, function () {
@@ -154,13 +155,12 @@ window.addEventListener("DOMContentLoaded", function () {
     keys[e.key.toLowerCase()] = false;
   });
 
-  // Chronological Left-to-Right Walk Zones:
-  // Subway -> The Daily Press -> Dev Lab (Center & Larger) -> Amazon
+  // Left-to-Right Order: Subway -> Amazon -> Dev Lab (Center) -> The Newsstand
   const WALK_ZONES = [
     { key: "subway", label: "SUBWAY", x: 18, y: 200, w: 72, h: 75, doorX: 54, doorY: 295 },
-    { key: "press", label: "THE DAILY PRESS", x: 115, y: 135, w: 200, h: 145, doorX: 215, doorY: 295 },
-    { key: "devlab", label: "DEV LAB", x: 355, y: 100, w: 250, h: 180, doorX: 480, doorY: 295 },
-    { key: "amazon", label: "AMAZON", x: 645, y: 95, w: 225, h: 185, doorX: 757, doorY: 295 }
+    { key: "amazon", label: "AMAZON", x: 112, y: 95, w: 225, h: 185, doorX: 224, doorY: 295 },
+    { key: "devlab", label: "DEV LAB", x: 356, y: 100, w: 252, h: 180, doorX: 482, doorY: 295 },
+    { key: "newsstand", label: "THE NEWSSTAND", x: 632, y: 135, w: 215, h: 145, doorX: 739, doorY: 295 }
   ];
 
   function isAnyModalOpen() {
@@ -175,8 +175,8 @@ window.addEventListener("DOMContentLoaded", function () {
   // ===========================================================================
   const hint = document.getElementById("controlHint");
   hint.innerHTML = isTouchDevice
-    ? "<span><strong>[TAP STREET]</strong> to walk • <strong>[TAP BUILDING]</strong> to walk &amp; enter</span><span><strong>RPG</strong> VIEW</span>"
-    : "<span><strong>[WASD / ARROWS]</strong> or <strong>[CLICK STREET]</strong> to walk • <strong>[SPACE / CLICK]</strong> to enter</span><span><strong>RPG</strong> VIEW</span>";
+    ? "<span><strong>[TAP STREET]</strong> to walk around • <strong>[TAP BUILDING]</strong> to walk &amp; enter</span><span><strong>WALK</strong> MODE</span>"
+    : "<span><strong>[WASD / ARROWS]</strong> or <strong>[CLICK STREET]</strong> to walk around • <strong>[SPACE / CLICK]</strong> to enter</span><span><strong>WALK</strong> MODE</span>";
 
   document.getElementById("btn-subway").addEventListener("click", openSubwayModal);
 
@@ -215,10 +215,12 @@ window.addEventListener("DOMContentLoaded", function () {
       player.targetX = clickedZone.doorX;
       player.targetY = clickedZone.doorY;
       player.autoOpen = clickedZone.key;
+      hasMovedPlayer = true;
     } else {
       player.targetX = Math.max(40, Math.min(920, pos.x));
       player.targetY = Math.max(290, Math.min(480, pos.y));
       player.autoOpen = null;
+      hasMovedPlayer = true;
     }
   });
 
@@ -379,140 +381,7 @@ window.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  function drawDailyPress(x, y, w, h, isHovered) {
-    // Classic NYC Brick Newsstand & Press Kiosk (2010–2017)
-    ctx.fillStyle = "#4a2c40";
-    ctx.fillRect(x, y + 24, w, h - 24);
-
-    // Striped Awning
-    const stripes = 8;
-    const sw = (w + 16) / stripes;
-    for (let i = 0; i < stripes; i++) {
-      ctx.fillStyle = i % 2 === 0 ? "#ff7eb6" : "#fff3b0";
-      ctx.fillRect(x - 8 + i * sw, y + 18, sw, 22);
-    }
-
-    // THE DAILY PRESS Signboard
-    ctx.fillStyle = "#1b112c";
-    ctx.fillRect(x + 4, y - 12, w - 8, 28);
-    ctx.strokeStyle = isHovered ? "#fff" : "#ff7eb6";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(x + 4, y - 12, w - 8, 28);
-
-    ctx.fillStyle = "#ff7eb6";
-    ctx.font = 'bold 11px "Press Start 2P", monospace';
-    ctx.fillText("THE DAILY PRESS", x + 12, y + 8);
-
-    // Warm Counter Window & Editor Silhouette
-    ctx.fillStyle = "#ffd166";
-    ctx.fillRect(x + 18, y + 48, w - 36, 52);
-    ctx.fillStyle = "#2b193d";
-    ctx.fillRect(x + w / 2 - 10, y + 66, 20, 34);
-    ctx.fillRect(x + w / 2 - 8, y + 54, 16, 12);
-
-    // Newspaper & Magazine Racks
-    const rackColors = ["#5ce1e6", "#ff9900", "#7ae582", "#ff5964"];
-    for (let i = 0; i < 4; i++) {
-      ctx.fillStyle = rackColors[i];
-      ctx.fillRect(x + 16 + i * 44, y + 112, 34, 34);
-      ctx.fillStyle = "#1b112c";
-      ctx.fillRect(x + 20 + i * 44, y + 118, 26, 6);
-    }
-  }
-
-  function drawDevLabCampus(x, y, w, h, isHovered) {
-    // Ground-floor modern concrete & glass base (2017–2021 — Larger Center Campus)
-    ctx.fillStyle = "#1e293b";
-    ctx.fillRect(x + 14, y + 95, w - 28, h - 95);
-
-    // Cantilevered upper glass campus wing
-    ctx.fillStyle = "#0f172a";
-    ctx.fillRect(x - 6, y + 20, w + 12, 76);
-    ctx.fillStyle = "#090d16";
-    ctx.fillRect(x + w - 18, y + 20, 24, 76);
-
-    // Rooftop cornice & cyan accent strip
-    ctx.fillStyle = "#334155";
-    ctx.fillRect(x - 10, y + 14, w + 20, 7);
-    ctx.fillStyle = isHovered ? "#ffd166" : "#5ce1e6";
-    ctx.fillRect(x - 6, y + 21, w + 12, 2);
-
-    // Rooftop solar pergola & terrace greenery
-    ctx.fillStyle = "#475569";
-    ctx.fillRect(x + 20, y + 2, 82, 12);
-    ctx.fillStyle = "#38bdf8";
-    ctx.fillRect(x + 24, y, 74, 4);
-
-    [138, 178, 214].forEach(function (tx) {
-      ctx.fillStyle = "#78350f";
-      ctx.fillRect(x + tx + 4, y + 8, 4, 6);
-      ctx.fillStyle = "#10b981";
-      ctx.fillRect(x + tx, y - 1, 12, 10);
-      ctx.fillStyle = "#34d399";
-      ctx.fillRect(x + tx + 2, y - 3, 8, 4);
-    });
-
-    // Panoramic Curtain-Wall Glass Windows
-    ctx.fillStyle = "#162e42";
-    ctx.fillRect(x + 8, y + 54, w - 36, 36);
-
-    // Diagonal glass reflection sheen
-    ctx.fillStyle = "rgba(92, 225, 236, 0.16)";
-    ctx.beginPath();
-    ctx.moveTo(x + 22, y + 90);
-    ctx.lineTo(x + 52, y + 54);
-    ctx.lineTo(x + 78, y + 54);
-    ctx.lineTo(x + 48, y + 90);
-    ctx.closePath();
-    ctx.fill();
-
-    // Steel Mullions & Interior Developer Workstations
-    const bayWidth = (w - 42) / 4;
-    for (let i = 0; i < 4; i++) {
-      const paneX = x + 12 + i * bayWidth;
-      if (i % 2 === 0 || isHovered) {
-        ctx.fillStyle = "rgba(255, 209, 102, 0.22)";
-        ctx.fillRect(paneX + 4, y + 66, bayWidth - 10, 20);
-        ctx.fillStyle = "#72efdd";
-        ctx.fillRect(paneX + 14, y + 74, 14, 7);
-      }
-      ctx.fillStyle = "#334155";
-      ctx.fillRect(paneX + bayWidth - 3, y + 54, 3, 36);
-    }
-
-    // Sleek Brushed-Metal DEV LAB Signboard
-    ctx.fillStyle = "#0b1120";
-    ctx.fillRect(x + 12, y + 25, w - 42, 24);
-    ctx.strokeStyle = isHovered ? "#ffd166" : "#5ce1e6";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(x + 12, y + 25, w - 42, 24);
-
-    ctx.fillStyle = "#f8fafc";
-    ctx.font = 'bold 14px "Press Start 2P", monospace';
-    ctx.fillText("DEV LAB", x + 44, y + 43);
-
-    // Ground-Floor Double-Height Glass Atrium & Entrance Doors
-    ctx.fillStyle = "#1e3a4c";
-    ctx.fillRect(x + 28, y + 106, w - 56, h - 106);
-    ctx.fillStyle = "rgba(255, 243, 176, 0.28)";
-    ctx.fillRect(x + 34, y + 112, w - 68, h - 112);
-
-    ctx.fillStyle = "#5ce1e6";
-    ctx.fillRect(x + w / 2 - 26, y + h - 42, 52, 42);
-    ctx.fillStyle = "#0f172a";
-    ctx.fillRect(x + w / 2 - 2, y + h - 42, 4, 42);
-
-    // Courtyard Planters
-    [x + 24, x + w - 44].forEach(function (px) {
-      ctx.fillStyle = "#475569";
-      ctx.fillRect(px, y + h - 14, 20, 14);
-      ctx.fillStyle = "#10b981";
-      ctx.fillRect(px + 2, y + h - 24, 16, 11);
-    });
-  }
-
   function drawAmazonBuilding(x, y, w, h, isHovered) {
-    // Flagship Tower on Right (2022–Present)
     ctx.fillStyle = "#24304a";
     ctx.fillRect(x, y, w, h);
     ctx.fillStyle = "#182033";
@@ -560,6 +429,197 @@ window.addEventListener("DOMContentLoaded", function () {
     ctx.fillRect(x + w / 2 - 24, y + h - 38, 48, 38);
   }
 
+  function drawDevLabCampus(x, y, w, h, isHovered) {
+    const isActive = isHovered || activePromptKey === "devlab";
+
+    // Ground-floor modern concrete & glass base (Larger Center Campus)
+    ctx.fillStyle = "#1e293b";
+    ctx.fillRect(x + 14, y + 95, w - 28, h - 95);
+
+    // Cantilevered upper glass campus wing
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(x - 6, y + 20, w + 12, 76);
+    ctx.fillStyle = "#090d16";
+    ctx.fillRect(x + w - 18, y + 20, 24, 76);
+
+    // Rooftop cornice & cyan accent strip
+    ctx.fillStyle = "#334155";
+    ctx.fillRect(x - 10, y + 14, w + 20, 7);
+    ctx.fillStyle = isActive ? "#ffd166" : "#5ce1e6";
+    ctx.fillRect(x - 6, y + 21, w + 12, 2);
+
+    // Rooftop solar pergola & terrace greenery
+    ctx.fillStyle = "#475569";
+    ctx.fillRect(x + 20, y + 2, 82, 12);
+    ctx.fillStyle = "#38bdf8";
+    ctx.fillRect(x + 24, y, 74, 4);
+
+    [138, 178, 214].forEach(function (tx) {
+      ctx.fillStyle = "#78350f";
+      ctx.fillRect(x + tx + 4, y + 8, 4, 6);
+      ctx.fillStyle = "#10b981";
+      ctx.fillRect(x + tx, y - 1, 12, 10);
+      ctx.fillStyle = "#34d399";
+      ctx.fillRect(x + tx + 2, y - 3, 8, 4);
+    });
+
+    // Panoramic Curtain-Wall Glass Windows
+    ctx.fillStyle = "#162e42";
+    ctx.fillRect(x + 8, y + 54, w - 36, 36);
+
+    // Diagonal glass reflection sheen
+    ctx.fillStyle = "rgba(92, 225, 236, 0.16)";
+    ctx.beginPath();
+    ctx.moveTo(x + 22, y + 90);
+    ctx.lineTo(x + 52, y + 54);
+    ctx.lineTo(x + 78, y + 54);
+    ctx.lineTo(x + 48, y + 90);
+    ctx.closePath();
+    ctx.fill();
+
+    // Steel Mullions & Interior Developer Workstations
+    const bayWidth = (w - 42) / 4;
+    for (let i = 0; i < 4; i++) {
+      const paneX = x + 12 + i * bayWidth;
+      if (i % 2 === 0 || isActive) {
+        ctx.fillStyle = "rgba(255, 209, 102, 0.22)";
+        ctx.fillRect(paneX + 4, y + 66, bayWidth - 10, 20);
+        ctx.fillStyle = "#72efdd";
+        ctx.fillRect(paneX + 14, y + 74, 14, 7);
+      }
+      ctx.fillStyle = "#334155";
+      ctx.fillRect(paneX + bayWidth - 3, y + 54, 3, 36);
+    }
+
+    // Sleek Brushed-Metal DEV LAB Signboard
+    ctx.fillStyle = "#0b1120";
+    ctx.fillRect(x + 12, y + 25, w - 42, 24);
+    ctx.strokeStyle = isActive ? "#ffd166" : "#5ce1e6";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x + 12, y + 25, w - 42, 24);
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = 'bold 14px "Press Start 2P", monospace';
+    ctx.fillText("DEV LAB", x + 44, y + 43);
+
+    // Ground-Floor Atrium + Animated Screen Effect
+    ctx.fillStyle = "#122433";
+    ctx.fillRect(x + 28, y + 106, w - 56, h - 106);
+
+    const screenX = x + 44;
+    const screenY = y + 114;
+    const screenW = w - 88;
+    const screenH = 44;
+
+    const pulse = 0.14 + Math.sin(tick * 0.08) * 0.06;
+    ctx.fillStyle = isActive
+      ? "rgba(92, 225, 236, 0.28)"
+      : "rgba(92, 225, 236, " + pulse.toFixed(2) + ")";
+    ctx.fillRect(screenX - 6, screenY - 4, screenW + 12, screenH + 8);
+
+    ctx.fillStyle = "#07131d";
+    ctx.fillRect(screenX, screenY, screenW, screenH);
+    ctx.strokeStyle = isActive ? "#ffd166" : "#5ce1e6";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(screenX, screenY, screenW, screenH);
+
+    // Animated oscilloscope / equalizer bars across the screen
+    const barCount = 18;
+    const barSlot = (screenW - 14) / barCount;
+    for (let b = 0; b < barCount; b++) {
+      const wave = Math.abs(Math.sin(tick * 0.11 + b * 0.55));
+      const bh = Math.max(4, Math.round(wave * (screenH - 14)));
+      const bx = Math.round(screenX + 7 + b * barSlot);
+      const by = Math.round(screenY + screenH - 6 - bh);
+      ctx.fillStyle = b % 3 === 0 ? "#ffd166" : b % 2 === 0 ? "#5ce1e6" : "#7ae582";
+      ctx.fillRect(bx, by, Math.max(3, Math.floor(barSlot) - 2), bh);
+    }
+
+    // Sweeping horizontal scanline effect
+    const scanOffset = (tick * 1.4) % (screenH - 4);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
+    ctx.fillRect(screenX + 2, screenY + 2 + scanOffset, screenW - 4, 2);
+
+    // Ground-Floor Entrance Doors below screen
+    ctx.fillStyle = "#5ce1e6";
+    ctx.fillRect(x + w / 2 - 26, y + h - 22, 52, 22);
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(x + w / 2 - 2, y + h - 22, 4, 22);
+
+    // Courtyard Planters
+    [x + 24, x + w - 44].forEach(function (px) {
+      ctx.fillStyle = "#475569";
+      ctx.fillRect(px, y + h - 14, 20, 14);
+      ctx.fillStyle = "#10b981";
+      ctx.fillRect(px + 2, y + h - 24, 16, 11);
+    });
+  }
+
+  function drawNewsstand(x, y, w, h, isHovered) {
+    // Classic Brick Press Kiosk on Right
+    ctx.fillStyle = "#4a2c40";
+    ctx.fillRect(x, y + 24, w, h - 24);
+
+    // Striped Awning
+    const stripes = 8;
+    const sw = (w + 16) / stripes;
+    for (let i = 0; i < stripes; i++) {
+      ctx.fillStyle = i % 2 === 0 ? "#ff7eb6" : "#fff3b0";
+      ctx.fillRect(x - 8 + i * sw, y + 18, sw, 22);
+    }
+
+    // THE NEWSSTAND Signboard
+    ctx.fillStyle = "#1b112c";
+    ctx.fillRect(x + 2, y - 12, w - 4, 28);
+    ctx.strokeStyle = isHovered ? "#fff" : "#ff7eb6";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x + 2, y - 12, w - 4, 28);
+
+    ctx.fillStyle = "#ff7eb6";
+    ctx.font = 'bold 11px "Press Start 2P", monospace';
+    ctx.fillText("THE NEWSSTAND", x + 10, y + 8);
+
+    // Warm Counter Window & Shopkeeper Silhouette
+    ctx.fillStyle = "#ffd166";
+    ctx.fillRect(x + 18, y + 48, w - 36, 52);
+    ctx.fillStyle = "#2b193d";
+    ctx.fillRect(x + w / 2 - 10, y + 66, 20, 34);
+    ctx.fillRect(x + w / 2 - 8, y + 54, 16, 12);
+
+    // Newspaper & Magazine Racks
+    const rackColors = ["#5ce1e6", "#ff9900", "#7ae582", "#ff5964"];
+    for (let i = 0; i < 4; i++) {
+      ctx.fillStyle = rackColors[i];
+      ctx.fillRect(x + 16 + i * 46, y + 112, 35, 34);
+      ctx.fillStyle = "#1b112c";
+      ctx.fillRect(x + 20 + i * 46, y + 118, 27, 6);
+    }
+  }
+
+  function drawWalkDirectionsBanner() {
+    if (hasMovedPlayer || activePromptKey) return;
+
+    const text = isTouchDevice
+      ? "TAP THE STREET TO WALK AROUND"
+      : "USE WASD / ARROWS OR CLICK THE STREET TO WALK AROUND";
+
+    ctx.save();
+    ctx.font = '9px "Press Start 2P", monospace';
+    const boxW = Math.min(820, ctx.measureText(text).width + 28);
+    const boxX = (canvas.width - boxW) / 2;
+    const boxY = 304 + Math.sin(tick * 0.08) * 2;
+
+    ctx.fillStyle = "rgba(18, 13, 36, 0.9)";
+    ctx.fillRect(boxX, boxY, boxW, 26);
+    ctx.strokeStyle = "#ffd166";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(boxX, boxY, boxW, 26);
+
+    ctx.fillStyle = "#ffd166";
+    ctx.fillText(text, boxX + 14, boxY + 17);
+    ctx.restore();
+  }
+
   // ===========================================================================
   // 6. WALK MODE ENGINE
   // ===========================================================================
@@ -575,6 +635,7 @@ window.addEventListener("DOMContentLoaded", function () {
     if (dx !== 0 || dy !== 0) {
       player.targetX = null;
       player.autoOpen = null;
+      hasMovedPlayer = true;
       const len = Math.hypot(dx, dy);
       player.x += (dx / len) * player.speed;
       player.y += (dy / len) * player.speed;
@@ -674,11 +735,11 @@ window.addEventListener("DOMContentLoaded", function () {
     ctx.fillStyle = "#ffd166";
     for (let sx = 20; sx < 960; sx += 70) ctx.fillRect(sx, 465, 38, 5);
 
-    // Chronological Buildings: Subway -> The Daily Press -> Dev Lab -> Amazon
+    // Left-to-Right Order: Subway -> Amazon -> Dev Lab -> The Newsstand
     drawSubwayEntrance(18, 200, 72, 75, hoveredKey === "subway");
-    drawDailyPress(115, 135, 200, 145, hoveredKey === "press");
-    drawDevLabCampus(355, 100, 250, 180, hoveredKey === "devlab");
-    drawAmazonBuilding(645, 95, 225, 185, hoveredKey === "amazon");
+    drawAmazonBuilding(112, 95, 225, 185, hoveredKey === "amazon");
+    drawDevLabCampus(356, 100, 252, 180, hoveredKey === "devlab");
+    drawNewsstand(632, 135, 215, 145, hoveredKey === "newsstand");
 
     // Glowing Doorway Pads
     WALK_ZONES.forEach(function (z) {
@@ -688,6 +749,7 @@ window.addEventListener("DOMContentLoaded", function () {
     });
 
     updateWalkMode();
+    drawWalkDirectionsBanner();
     drawPlayerAvatar();
 
     // Lofi Ambient Rain / Stardust Particles
