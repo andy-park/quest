@@ -1,77 +1,88 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#120d24" />
-  <title>Andrew Park // Career Quest</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <title>Andrew Park | 8-Bit Lofi Portfolio City</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-<header class="hud-header">
-  <div class="brand-title">
-    <span class="status-dot"></span>
-    <span>ANDREW_PARK.EXE // NYC-TORONTO DISTRICT</span>
-  </div>
-  <nav class="mode-controls" aria-label="Game Controls">
-    <button id="btn-iso" class="pixel-btn active" type="button">1. CLICK STREET</button>
-    <button id="btn-walk" class="pixel-btn" type="button">2. WALK MODE</button>
-    <button id="btn-subway" class="pixel-btn subway-btn" type="button">SUBWAY MAP</button>
-    <button id="btn-audio" class="pixel-btn" type="button">LOFI: OFF</button>
-  </nav>
-</header>
 
-<main class="viewport-wrapper">
-  <canvas id="cityCanvas" width="960" height="540"></canvas>
-  <div class="scanlines"></div>
+  <header class="hud-header">
+    <div class="brand-title">
+      <span class="status-dot"></span>
+      <span>ANDREW_PARK.EXE // NYC-TORONTO DISTRICT</span>
+    </div>
+    <nav class="mode-controls" aria-label="Game Controls">
+      <button id="btn-subway" class="pixel-btn subway-btn" type="button">SUBWAY MAP</button>
+      <button id="btn-audio" class="pixel-btn" type="button">LOFI: OFF</button>
+    </nav>
+  </header>
 
-  <div class="control-bar" id="controlHint">
-    <span><strong>[HOVER &amp; CLICK]</strong> Any landmark or the Subway entrance to explore</span>
-    <span><strong>3 DISTRICTS</strong> ONLINE</span>
-  </div>
+  <main class="viewport-wrapper">
+    <canvas id="cityCanvas" width="960" height="540"></canvas>
+    <div class="scanlines"></div>
 
-  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="rpg-window">
-      <div class="rpg-header">
-        <div>
-          <span class="rpg-badge" id="modalCategory">CATEGORY</span>
-          <h1 class="rpg-title" id="modalTitle">Landmark Title</h1>
+    <div class="control-bar" id="controlHint">
+      <span><strong>[WASD / ARROWS]</strong> or <strong>[CLICK STREET]</strong> to walk • <strong>[SPACE / CLICK]</strong> to enter</span>
+      <span><strong>3 DISTRICTS</strong> ONLINE</span>
+    </div>
+
+    <!-- RPG Landmark Modal -->
+    <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="rpg-window">
+        <div class="rpg-header">
+          <div>
+            <span class="rpg-badge" id="modalCategory">CATEGORY</span>
+            <h1 class="rpg-title" id="modalTitle">Landmark Title</h1>
+          </div>
+          <button class="close-btn" id="btnCloseModal" type="button" aria-label="Close modal">X</button>
         </div>
-        <button class="close-btn" id="btnCloseModal" type="button" aria-label="Close modal">X</button>
-      </div>
-      <p class="rpg-desc" id="modalDesc">Description</p>
-      <div class="project-list" id="modalProjects"></div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="subwayBackdrop" role="dialog" aria-modal="true" aria-labelledby="subwayTitle">
-    <div class="rpg-window subway-window">
-      <div class="rpg-header">
-        <div><h2 class="rpg-title" id="subwayTitle">FAST-TRAVEL CAREER LINE</h2></div>
-        <button class="close-btn" id="btnCloseSubway" type="button" aria-label="Close transit map">X</button>
-      </div>
-      <p class="rpg-desc">Select a station to jump straight to that era of Andrew Park's work:</p>
-      <div class="subway-stops">
-        <button class="subway-stop-btn" data-target="amazon" type="button">
-          <span class="line-bullet line-orange">A</span>
-          <div class="stop-info"><strong>AMAZON TECH HQ (2022–Present)</strong><span>Multimodal AI, CTV/Video GTM &amp; Global Launches</span></div>
-        </button>
-        <button class="subway-stop-btn" data-target="devlab" type="button">
-          <span class="line-bullet line-cyan">B</span>
-          <div class="stop-info"><strong>DEV LAB (2017–2021)</strong><span>Full-Stack Apps, C#/.NET, Azure &amp; Cloud Systems</span></div>
-        </button>
-        <button class="subway-stop-btn" data-target="press" type="button">
-          <span class="line-bullet line-pink">C</span>
-          <div class="stop-info"><strong>THE DAILY PRESS (2010–2017)</strong><span>Campaign US, PubKGroup ($27M Pipeline) &amp; Law360 Editorial</span></div>
-        </button>
+        <p class="rpg-desc" id="modalDesc">Description</p>
+        <div class="project-list" id="modalProjects"></div>
       </div>
     </div>
-  </div>
-</main>
 
-<script src="app.js"></script>
+    <!-- Subway Fast-Travel Modal (Chronological Order) -->
+    <div class="modal-backdrop" id="subwayBackdrop" role="dialog" aria-modal="true" aria-labelledby="subwayTitle">
+      <div class="rpg-window subway-window">
+        <div class="rpg-header">
+          <div>
+            <h2 class="rpg-title" id="subwayTitle">FAST-TRAVEL CAREER LINE</h2>
+          </div>
+          <button class="close-btn" id="btnCloseSubway" type="button" aria-label="Close transit map">X</button>
+        </div>
+        <p class="rpg-desc">Select a station to jump straight to that era of Andrew Park's work:</p>
+        <div class="subway-stops">
+          <button class="subway-stop-btn" data-target="press" type="button">
+            <span class="line-bullet line-pink">1</span>
+            <div class="stop-info">
+              <strong>THE DAILY PRESS (2010–2017)</strong>
+              <span>Campaign US, PubKGroup ($27M Pipeline) &amp; Law360 Editorial</span>
+            </div>
+          </button>
+          <button class="subway-stop-btn" data-target="devlab" type="button">
+            <span class="line-bullet line-cyan">2</span>
+            <div class="stop-info">
+              <strong>DEV LAB (2017–2021)</strong>
+              <span>Bursting Silver Full-Stack Apps, C#/.NET, Azure &amp; Cloud Systems</span>
+            </div>
+          </button>
+          <button class="subway-stop-btn" data-target="amazon" type="button">
+            <span class="line-bullet line-orange">3</span>
+            <div class="stop-info">
+              <strong>AMAZON TECH HQ (2022–Present)</strong>
+              <span>Multimodal AI, CTV/Video GTM &amp; Global Launches</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="./app.js"></script>
 </body>
 </html>
