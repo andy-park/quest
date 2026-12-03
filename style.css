@@ -1,231 +1,71 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-:root {
-  --bg-dark: #0d091a;
-  --panel-bg: #17102c;
-  --panel-border: #382963;
-  --text-main: #f5f3ff;
-  --text-muted: #b4add1;
-  --accent-cyan: #5ce1e6;
-  --accent-pink: #ff7eb6;
-  --accent-gold: #ffd166;
-  --accent-orange: #ff9900;
-  --accent-green: #7ae582;
-}
-
-body {
-  min-height: 100vh;
-  background-color: var(--bg-dark);
-  background-image:
-    radial-gradient(circle at 50% 0%, rgba(92, 225, 236, 0.08), transparent 55%),
-    linear-gradient(180deg, #0d091a 0%, #140e29 100%);
-  color: var(--text-main);
-  font-family: "VT323", monospace;
+.subway-stops {
   display: flex;
   flex-direction: column;
+  gap: 10px;
+}
+
+.subway-stop-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  text-align: left;
+  padding: 12px 14px;
+  background: #110b22;
+  border: 2px solid var(--panel-border);
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.subway-stop-btn:hover {
+  background: #201540;
+  border-color: var(--accent-gold);
+}
+
+.line-bullet {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
-}
-
-/* Top Pixel HUD Header */
-.hud-header {
-  width: 100%;
-  max-width: 960px;
-  background: var(--panel-bg);
-  border: 3px solid var(--panel-border);
-  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.55);
-  padding: 12px 16px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.brand-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   font-family: "Press Start 2P", monospace;
-  font-size: 11px;
-  line-height: 1.5;
-  color: var(--accent-cyan);
-  letter-spacing: 0.4px;
-}
-
-.status-dot {
-  width: 10px;
-  height: 10px;
-  background: var(--accent-green);
-  box-shadow: 0 0 8px var(--accent-green);
+  font-size: 10px;
+  line-height: 1;
+  color: #0d091a;
   flex-shrink: 0;
 }
 
-.mode-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+.line-orange {
+  background: var(--accent-orange);
 }
 
-.pixel-btn {
-  font-family: "Press Start 2P", monospace;
-  font-size: 9px;
-  line-height: 1.2;
-  padding: 9px 12px;
-  background: #231842;
-  color: var(--text-main);
-  border: 2px solid #594494;
-  box-shadow: 0 3px 0 #090612;
-  cursor: pointer;
-  transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
-}
-
-.pixel-btn:hover {
-  background: #2e2057;
-  border-color: var(--accent-cyan);
-}
-
-.pixel-btn:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 #090612;
-}
-
-.pixel-btn.active {
+.line-cyan {
   background: var(--accent-cyan);
-  color: #0d091a;
-  border-color: var(--accent-cyan);
 }
 
-.subway-btn {
-  border-color: var(--accent-gold);
-  color: var(--accent-gold);
+.line-pink {
+  background: var(--accent-pink);
 }
 
-.subway-btn:hover {
-  background: rgba(255, 209, 102, 0.16);
-  border-color: var(--accent-gold);
-}
-
-/* Main Game Viewport & Scanlines */
-.viewport-wrapper {
-  position: relative;
-  width: 100%;
-  max-width: 960px;
-  background: var(--panel-bg);
-  border: 3px solid var(--panel-border);
-  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.65);
-  overflow: hidden;
-}
-
-#cityCanvas {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 960 / 540;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-}
-
-.scanlines {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0) 0px,
-    rgba(255, 255, 255, 0) 2px,
-    rgba(0, 0, 0, 0.16) 3px,
-    rgba(0, 0, 0, 0.16) 4px
-  );
-  z-index: 2;
-}
-
-/* Bottom Control Bar */
-.control-bar {
-  position: relative;
-  z-index: 3;
-  background: #120c24;
-  border-top: 2px solid var(--panel-border);
-  padding: 10px 16px;
+.stop-info {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+}
+
+.stop-info strong {
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--text-main);
+}
+
+.stop-info span {
   font-size: 20px;
+  line-height: 1.25;
   color: var(--text-muted);
 }
-
-.control-bar strong {
-  color: var(--accent-gold);
-  font-weight: normal;
-}
-
-/* Modals (RPG Landmark & Subway Map) */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(7, 4, 15, 0.82);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  z-index: 50;
-}
-
-.modal-backdrop.open {
-  display: flex;
-}
-
-.rpg-window {
-  width: 100%;
-  max-width: 680px;
-  max-height: 85vh;
-  overflow-y: auto;
-  background: var(--panel-bg);
-  border: 3px solid var(--accent-cyan);
-  box-shadow: 0 0 0 3px #120c24, 0 12px 32px rgba(0, 0, 0, 0.85);
-  padding: 20px;
-}
-
-.subway-window {
-  max-width: 560px;
-  border-color: var(--accent-gold);
-}
-
-.rpg-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.rpg-badge {
-  display: inline-block;
-  font-family: "Press Start 2P", monospace;
-  font-size: 8px;
-  line-height: 1.4;
-  color: #0d091a;
-  background: var(--accent-cyan);
-  padding: 5px 8px;
-  margin-bottom: 8px;
-}
-
-.rpg-title {
-  font-family: "Press Start 2P", monospace;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--text-main);
-}
-
-.close-btn {
-  font-family: "Press Start 2P", monospace;
-  font-size:
