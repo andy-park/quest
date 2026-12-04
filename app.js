@@ -164,6 +164,9 @@ window.addEventListener("DOMContentLoaded", function () {
 
   const keys = {};
   window.addEventListener("keydown", function (e) {
+    if (document.getElementById("profile")?.open) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target instanceof Element && e.target.closest("button, a, input, textarea, select, summary, [contenteditable]") && e.key !== "Escape") return;
     const key = e.key.toLowerCase();
     const movement = ["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright"].includes(key);
     if (movement && !isAnyModalOpen() && !e.ctrlKey && !e.metaKey && !e.altKey) e.preventDefault();
@@ -190,6 +193,10 @@ window.addEventListener("DOMContentLoaded", function () {
     Object.keys(keys).forEach(key => { keys[key] = false; });
   });
 
+  document.getElementById("profile")?.addEventListener("close", function () {
+    Object.keys(keys).forEach(key => { keys[key] = false; });
+  });
+
   // Left-to-Right Order: Subway -> Amazon -> Dev Lab (Center) -> The Newsstand
   const WALK_ZONES = [
     { key: "subway", label: "SUBWAY", x: 18, y: 200, w: 72, h: 75, doorX: 54, doorY: 295 },
@@ -200,6 +207,7 @@ window.addEventListener("DOMContentLoaded", function () {
 
   function isAnyModalOpen() {
     return (
+      Boolean(document.getElementById("profile")?.open) ||
       document.getElementById("modalBackdrop").classList.contains("open") ||
       document.getElementById("subwayBackdrop").classList.contains("open")
     );
