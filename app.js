@@ -6,7 +6,7 @@ window.addEventListener("DOMContentLoaded", function () {
   "amazon": {
     "label": "AMAZON",
     "subtitle": "AI & PRODUCT INNOVATION HQ",
-    "badge": "PRODUCT MARKETING MANAGER // NEW YORK, NY",
+    "badge": "PRODUCT MARKETING MANAGER // MAR 2022 – PRESENT // NEW YORK, NY",
     "accent": "#ff9900",
     "description": "Leading global go-to-market strategy for AI-powered advertising technologies, translating emerging capabilities into customer value and commercial adoption.",
     "projects": [
@@ -167,6 +167,8 @@ window.addEventListener("DOMContentLoaded", function () {
     keys[e.key.toLowerCase()] = true;
     if ((e.key === " " || e.key === "Enter") && activePromptKey) {
       if (!isAnyModalOpen()) {
+        e.preventDefault(); // Prevent focused buttons from also activating on entry.
+        if (e.repeat) return;
         if (activePromptKey === "subway") openSubwayModal();
         else openModal(activePromptKey);
       }
