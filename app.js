@@ -12,7 +12,7 @@ window.addEventListener("DOMContentLoaded", function () {
     "projects": [
       {
         "title": "01 / Democratizing Creative with Generative AI",
-        "period": "AMAZON ADS",
+        "period": "",
         "summary": "Commercializing AI-powered creative solutions that help advertisers produce high-quality image and video assets, lowering barriers to creative production.",
         "tags": [
           "Generative AI",
@@ -22,7 +22,7 @@ window.addEventListener("DOMContentLoaded", function () {
       },
       {
         "title": "02 / The Future of Video & Streaming TV",
-        "period": "AMAZON ADS",
+        "period": "",
         "summary": "Shaping positioning and commercialization strategies for AI-powered video, interactive advertising and connected TV experiences.",
         "tags": [
           "Streaming TV",
@@ -32,7 +32,7 @@ window.addEventListener("DOMContentLoaded", function () {
       },
       {
         "title": "03 / Global GTM & Executive Storytelling",
-        "period": "AMAZON ADS",
+        "period": "",
         "summary": "Developing global product narratives, launch strategies and sales enablement across Amazon and AWS, including flagship industry events such as Cannes Lions, Upfront and unBoxed.",
         "tags": [
           "Global GTM",
@@ -62,8 +62,8 @@ window.addEventListener("DOMContentLoaded", function () {
       },
       {
         "title": "02 / From Code to Customer",
-        "period": "TORONTO, CANADA",
-        "summary": "Supported the full software development lifecycle, from API integrations and cloud infrastructure to quality assurance, deployment and client enablement.",
+        "period": "BSI LABS · 2019–2021",
+        "summary": "At BSI Labs, Bursting Silver’s R&D arm, supported the full software development lifecycle, from API integrations and cloud infrastructure to quality assurance, deployment and client enablement.",
         "tags": [
           "Azure",
           "REST APIs",
@@ -164,7 +164,10 @@ window.addEventListener("DOMContentLoaded", function () {
 
   const keys = {};
   window.addEventListener("keydown", function (e) {
-    keys[e.key.toLowerCase()] = true;
+    const key = e.key.toLowerCase();
+    const movement = ["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright"].includes(key);
+    if (movement && !isAnyModalOpen() && !e.ctrlKey && !e.metaKey && !e.altKey) e.preventDefault();
+    keys[key] = true;
     if ((e.key === " " || e.key === "Enter") && activePromptKey) {
       if (!isAnyModalOpen()) {
         e.preventDefault(); // Prevent focused buttons from also activating on entry.
@@ -181,6 +184,10 @@ window.addEventListener("DOMContentLoaded", function () {
 
   window.addEventListener("keyup", function (e) {
     keys[e.key.toLowerCase()] = false;
+  });
+
+  window.addEventListener("blur", function () {
+    Object.keys(keys).forEach(key => { keys[key] = false; });
   });
 
   // Left-to-Right Order: Subway -> Amazon -> Dev Lab (Center) -> The Newsstand
@@ -278,9 +285,7 @@ window.addEventListener("DOMContentLoaded", function () {
           '<span class="project-name">' +
           p.title +
           "</span>" +
-          '<span class="project-period">' +
-          p.period +
-          "</span>" +
+          (p.period ? '<span class="project-period">' + p.period + "</span>" : "") +
           "</div>" +
           '<p class="project-summary">' +
           p.summary +
