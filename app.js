@@ -3,100 +3,126 @@ window.addEventListener("DOMContentLoaded", function () {
   // 1. RESUME & PORTFOLIO CONTENT (ANDREW PARK)
   // ===========================================================================
   const PORTFOLIO_DATA = {
-    amazon: {
-      label: "AMAZON",
-      subtitle: "TECH & MULTIMODAL AI HQ",
-      badge: "PRODUCT MARKETING MANAGER // NEW YORK, NY",
-      accent: "#ff9900",
-      description:
-        "Commercializing generative AI, multimodal technologies, and AI-powered Display, Video, and Connected TV solutions across Amazon Ads.",
-      projects: [
-        {
-          title: "Multimodal AI Portfolio GTM Strategy",
-          period: "03/2022 - PRESENT",
-          summary:
-            "Lead global go-to-market strategy for Amazon Ads' multimodal AI portfolio, driving customer adoption across enterprise, mid-market, and self-service segments.",
-          tags: ["Generative AI", "Multimodal AI", "Global GTM", "Amazon Ads"]
-        },
-        {
-          title: "AI-Powered Display, Video & CTV Commercialization",
-          period: "AMAZON ADS",
-          summary:
-            "Defined positioning, messaging, and commercialization playbooks backed by customer research and competitive intelligence.",
-          tags: ["Connected TV", "Video Ads", "Positioning", "Competitive Intel"]
-        },
-        {
-          title: "Global Flagship Narratives & Sales Enablement",
-          period: "CANNES / UPFRONT / UNBOXED",
-          summary:
-            "Partnered across Amazon and AWS to craft executive narratives for Cannes Lions, Upfront, unBoxed, and Accelerate while scaling repeatable PMM launch workflows.",
-          tags: ["Executive Narratives", "AWS Collaboration", "Sales Enablement"]
-        }
-      ]
-    },
-    devlab: {
-      label: "DEV LAB",
-      subtitle: "FULL-STACK & CLOUD ENGINEERING CAMPUS",
-      badge: "APPLICATION DEVELOPER // TORONTO & VANCOUVER",
-      accent: "#5ce1e6",
-      description:
-        "Full-stack software engineering, cloud integrations, and cross-platform mobile/web applications built prior to transitioning into AI product marketing.",
-      projects: [
-        {
-          title: "Enterprise Web & Mobile Platforms (Bursting Silver)",
-          period: "11/2017 - 02/2021",
-          summary:
-            "Delivered custom iOS/Android applications, enterprise integrations, and web platforms using C#, .NET, Xamarin, JavaScript, Angular, REST APIs, and Azure.",
-          tags: ["C# / .NET", "Xamarin", "Angular", "Azure", "REST APIs"]
-        },
-        {
-          title: "End-to-End QA & Client Implementation",
-          period: "TORONTO, CANADA",
-          summary:
-            "Led full-lifecycle development, quality assurance, client deployment, and technical user enablement across enterprise client engagements.",
-          tags: ["Full-Stack Dev", "QA Engineering", "Client Enablement"]
-        },
-        {
-          title: "Full-Stack Web Development Foundation",
-          period: "LIGHTHOUSE LABS // 2017",
-          summary:
-            "Completed intensive full-stack web engineering training in Vancouver, bridging journalism storytelling with production software architecture.",
-          tags: ["JavaScript", "Full-Stack", "Lighthouse Labs"]
-        }
-      ]
-    },
-    newsstand: {
-      label: "THE NEWSSTAND",
-      subtitle: "JOURNALISM, EDITORIAL & MEDIA GROWTH",
-      badge: "JOURNALISM & DIGITAL GROWTH // NYC & D.C.",
-      accent: "#ff7eb6",
-      description:
-        "Seven years leading digital media growth, B2B demand generation, and high-volume financial and legal journalism in New York City and Washington, D.C.",
-      projects: [
-        {
-          title: "Campaign US — Digital Strategy & Data Viz",
-          period: "10/2016 - 07/2017 | NYC",
-          summary:
-            "Managed digital web content, email marketing campaigns, and social strategy, optimizing editorial assets with custom graphics and data visualizations.",
-          tags: ["Web Editor", "Data Visualization", "Email Marketing"]
-        },
-        {
-          title: "PubKGroup — 800%+ Lead & $27M Pipeline Growth",
-          period: "03/2016 - 08/2016 | D.C.",
-          summary:
-            "Built multi-stage marketing and sales operations from the ground up for a digital media startup, generating an 800%+ surge in new leads ($27M pipeline).",
-          tags: ["Growth Ops", "Demand Gen", "$27M Pipeline", "B2B Media"]
-        },
-        {
-          title: "Law360 — Marketing Manager & News Editor",
-          period: "11/2010 - 02/2016 | NYC",
-          summary:
-            "Surpassed annual lead generation targets using data-driven marketing strategies after editing 15–20 daily legal and financial stories to AP standards.",
-          tags: ["Editorial", "Financial News", "Data Analysis", "Baruch Journalism"]
-        }
-      ]
-    }
-  };
+  "amazon": {
+    "label": "AMAZON",
+    "subtitle": "AI & PRODUCT INNOVATION HQ",
+    "badge": "PRODUCT MARKETING MANAGER // NEW YORK, NY",
+    "accent": "#ff9900",
+    "description": "Leading global go-to-market strategy for AI-powered advertising technologies, translating emerging capabilities into customer value and commercial adoption.",
+    "projects": [
+      {
+        "title": "01 / Democratizing Creative with Generative AI",
+        "period": "AMAZON ADS",
+        "summary": "Commercializing AI-powered creative solutions that help advertisers produce high-quality image and video assets, lowering barriers to creative production.",
+        "tags": [
+          "Generative AI",
+          "Creative Innovation",
+          "Product Launches"
+        ]
+      },
+      {
+        "title": "02 / The Future of Video & Streaming TV",
+        "period": "AMAZON ADS",
+        "summary": "Shaping positioning and commercialization strategies for AI-powered video, interactive advertising and connected TV experiences.",
+        "tags": [
+          "Streaming TV",
+          "Video",
+          "Multimodal AI"
+        ]
+      },
+      {
+        "title": "03 / Global GTM & Executive Storytelling",
+        "period": "AMAZON ADS",
+        "summary": "Developing global product narratives, launch strategies and sales enablement across Amazon and AWS, including flagship industry events such as Cannes Lions, Upfront and unBoxed.",
+        "tags": [
+          "Global GTM",
+          "Product Strategy",
+          "Executive Narratives"
+        ]
+      }
+    ]
+  },
+  "devlab": {
+    "label": "DEV LAB",
+    "subtitle": "SOFTWARE ENGINEERING & CLOUD CAMPUS",
+    "badge": "APPLICATION DEVELOPER // TORONTO & VANCOUVER",
+    "accent": "#5ce1e6",
+    "description": "Building the technical foundation behind my approach to product marketing through hands-on software development, enterprise applications and cloud integrations.",
+    "projects": [
+      {
+        "title": "01 / Building Enterprise Applications",
+        "period": "BURSTING SILVER · 2017–2021",
+        "summary": "Developed cross-platform mobile and web applications at Bursting Silver, translating business requirements into functional software solutions.",
+        "tags": [
+          "C#",
+          ".NET",
+          "Xamarin",
+          "Angular"
+        ]
+      },
+      {
+        "title": "02 / From Code to Customer",
+        "period": "TORONTO, CANADA",
+        "summary": "Supported the full software development lifecycle, from API integrations and cloud infrastructure to quality assurance, deployment and client enablement.",
+        "tags": [
+          "Azure",
+          "REST APIs",
+          "QA",
+          "Implementation"
+        ]
+      },
+      {
+        "title": "03 / Reinventing My Career",
+        "period": "LIGHTHOUSE LABS · 2017",
+        "summary": "Transitioned from journalism and marketing into software engineering through immersive full-stack development training at Lighthouse Labs in Vancouver.",
+        "tags": [
+          "JavaScript",
+          "Full-Stack",
+          "Lighthouse Labs"
+        ]
+      }
+    ]
+  },
+  "newsstand": {
+    "label": "THE NEWSSTAND",
+    "subtitle": "STORYTELLING, MEDIA & AUDIENCE GROWTH",
+    "badge": "JOURNALISM & MARKETING // NYC & D.C.",
+    "accent": "#ff7eb6",
+    "description": "Where my career began: making complex information accessible, understanding audiences and turning compelling stories into measurable business growth.",
+    "projects": [
+      {
+        "title": "01 / Digital Storytelling",
+        "period": "CAMPAIGN US · 2016–2017",
+        "summary": "Managed digital editorial content, email campaigns, social strategy and data visualization for an advertising industry publication.",
+        "tags": [
+          "Editorial",
+          "Digital Media",
+          "Data Visualization"
+        ]
+      },
+      {
+        "title": "02 / Building a Growth Engine",
+        "period": "PUBKGROUP · 2016",
+        "summary": "Built marketing and sales operations for a digital media startup, generating an 800%+ increase in new leads representing approximately $27M in pipeline opportunity.",
+        "tags": [
+          "Demand Generation",
+          "Growth Strategy",
+          "B2B Marketing"
+        ]
+      },
+      {
+        "title": "03 / Mastering the Craft of Storytelling",
+        "period": "LAW360 · 2010–2016",
+        "summary": "Edited 15–20 legal and financial news stories daily before transitioning into data-driven marketing and audience acquisition.",
+        "tags": [
+          "Journalism",
+          "Audience Growth",
+          "Analytics"
+        ]
+      }
+    ]
+  }
+};
 
   // ===========================================================================
   // 2. CANVAS & GAME STATE
